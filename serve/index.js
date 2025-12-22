@@ -3,6 +3,7 @@ const cors = require("cors");
 const mongoose = require("mongoose");
 const User = require("./models/User");
 const jwt = require("jsonwebtoken");
+const bcryptjs = require("bcryptjs");
 require("dotenv").config();
 
 const app = express();
@@ -19,8 +20,8 @@ mongoose
 app.post("/register", async (req, res) => {
   try {
     const { email, password } = req.body;
-    const hassedPassword = await bcrypt.hash(password, 10);
-    const user = new User({ email, password: hassedPassword });
+    const hassedPassword = await bcryptjs.hash(password, 10);
+    const user = await new User({ email, password: hassedPassword });
     await user.save();
     res.status(201).json({ message: "User is Created" });
   } catch (err) {
@@ -36,7 +37,7 @@ app.post("/login", async (req, res) => {
     const user = User.findOne(email);
     if (!user) return res.status(400).json({ error: "User not Found" });
 
-    const isMatch = await bcrypt.compare(password, user.password);
+    const isMatch = await bcryptjs.compare(password, user.password);
     if (!isMatch)
       return res.status(500).json({ error: "Invalid Login Credentials" });
 
