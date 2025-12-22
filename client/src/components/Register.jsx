@@ -5,8 +5,8 @@ import axios from "axios";
 import api from "../api";
 
 export default function Register() {
-  const { email, setEmail } = useState("");
-  const { password, setPassword } = useState("");
+  const [ email, setEmail ] = useState("");
+  const [ password, setPassword ] = useState("");
   const navigate = useNavigate();
 
   const handleRegister = async (e) => {
